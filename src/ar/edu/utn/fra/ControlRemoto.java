@@ -1,0 +1,53 @@
+package ar.edu.utn.fra;
+
+
+public class ControlRemoto {
+    private Tv tv; // colaboracion: conoce a la tv
+    
+    public void emparejar(Tv tv){
+        this.tv = tv;
+    }
+    
+    private boolean hayTv(){
+        return tv != null;
+    }
+    
+    public void encender(){
+        if (hayTv())
+            tv.encender();
+    }
+    public void apagar(){
+        if (hayTv())
+            tv.apagar();
+    }
+    public void canalUp(){
+        if (hayTv())
+            tv.canalUp();
+    }
+    public void canalDown(){
+        if (hayTv())
+            tv.canalDown();
+    }
+    public void setCanal(int c){
+        if (hayTv())
+            tv.setCanal(c);
+    }
+    public void volumeUp(){
+        if (hayTv())
+            tv.volumenUp();
+    }
+    public void volumenDown(){
+        if (hayTv())
+            tv.volumenDown();
+    }
+    public void silcenciar(){
+        if (hayTv())
+            tv.setSilencio();
+    }
+    
+    public String estado(){
+        if (!hayTv()) return "Sin Tv emparejada";
+        return tv.estado();
+    }
+    
+}
